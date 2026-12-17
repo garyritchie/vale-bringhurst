@@ -1,0 +1,9 @@
+extends: substitution
+message: "Set ordinal suffixes ('%s') on the baseline rather than superscripted (Bringhurst §4.3.2)."
+level: suggestion
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\b(\d+)\\textsuperscript\{(st|nd|rd|th)\}\b': '$1$2'

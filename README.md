@@ -34,7 +34,7 @@ Because this is a combined Vale package, `vale sync` automatically installs thre
 
    ```bash
    vale sync
-   
+
    ```
 
 > **Note:** `vale sync` will not modify your project's root `.vale.ini`. Instead, it places the package's base configuration inside `.vale/styles/.vale-config/` and merges it automatically beneath your local `.vale.ini`. Run `vale ls-config` to verify the active merged settings.
@@ -54,6 +54,7 @@ Because this is a combined Vale package, `vale sync` automatically installs thre
 
 | Rule                     | Bringhurst Ref. | Description                                                                |
 | ------------------------ | --------------- | -------------------------------------------------------------------------- |
+| `OrdinalSuffixes` | §4.3.2 | Sets HTML/Markdown (`4<sup>th</sup>`) and Unicode superscript ordinal suffixes on the baseline (`4th`). |
 | `DatePlurals`            | §5.1.1          | Removes apostrophes from plural decades (`1990's` → `1990s`).              |
 | `MultiplicationSign`     | §5.3            | Replaces the letter `x` between dimensions with `×` (`8x10` → `8 × 10`).   |
 | `SentenceSpacing`        | §2.1.4          | Flags double spaces after terminal punctuation across paragraphs.          |
@@ -62,22 +63,24 @@ Because this is a combined Vale package, `vale sync` automatically installs thre
 
 ### LaTeX (`BringhurstTeX`)
 
-| Rule                     | Bringhurst Ref. | Description                                                                     |
-| ------------------------ | --------------- | ------------------------------------------------------------------------------- |
-| `TeXDoubleQuotes`        | §5.1.1          | Flags straight `"` in favor of ` `...'' ``or`\enquote{...}`.                    |
-| `TeXEllipses`            | §5.2.2          | Replaces jammed (`...`) or spaced (`. . .`) periods with `\dots`.               |
-| `TeXHeadingPeriods`      | §5.2.3          | Removes trailing periods from `\part`, `\chapter`, `\section`, etc.             |
-| `TeXMinusSign`           | §5.3            | Wraps bare negative numbers (`-5`) in math mode (`$-5$`) for a true minus sign. |
-| `TeXNonBreakingSpace`    | §2.2.2          | Replaces breakable spaces with `~` before units and labels (`Fig.~1`, `10~mm`). |
-| `TeXNumericalRanges`     | §5.2.1          | Replaces hyphens in number spans with TeX en-dashes (`1914--1918`).             |
-| `TeXParentheticalDashes` | §5.2.1          | Enforces spaced en-dashes (`--`) instead of closed em-dashes (`---`).           |
-| `TeXSmallCaps`           | §3.2.2          | Wraps bare 4+ letter acronyms in `\textsc{...}`.                                |
-| `TeXTimeAndEraSmallCaps` | §3.2.2          | Converts `AM`, `PM`, `BCE`, `CE`, `BC`, and `AD` to lowercase `\textsc{...}`.   |
+| Rule                     | Bringhurst Ref. | Description                                                                            |
+| ------------------------ | --------------- | -------------------------------------------------------------------------------------- |
+| `TeXOrdinalSuffixes`     | §4.3.2          | Sets superscripted ordinal suffixes (`4\textsuperscript{th}`) on the baseline (`4th`). |
+| `TeXDoubleQuotes`        | §5.1.1          | Flags straight `"` in favor of ` `...'' ``or`\enquote{...}`.                           |
+| `TeXEllipses`            | §5.2.2          | Replaces jammed (`...`) or spaced (`. . .`) periods with `\dots`.                      |
+| `TeXHeadingPeriods`      | §5.2.3          | Removes trailing periods from `\part`, `\chapter`, `\section`, etc.                    |
+| `TeXMinusSign`           | §5.3            | Wraps bare negative numbers (`-5`) in math mode (`$-5$`) for a true minus sign.        |
+| `TeXNonBreakingSpace`    | §2.2.2          | Replaces breakable spaces with `~` before units and labels (`Fig.~1`, `10~mm`).        |
+| `TeXNumericalRanges`     | §5.2.1          | Replaces hyphens in number spans with TeX en-dashes (`1914--1918`).                    |
+| `TeXParentheticalDashes` | §5.2.1          | Enforces spaced en-dashes (`--`) instead of closed em-dashes (`---`).                  |
+| `TeXSmallCaps`           | §3.2.2          | Wraps bare 4+ letter acronyms in `\textsc{...}`.                                       |
+| `TeXTimeAndEraSmallCaps` | §3.2.2          | Converts `AM`, `PM`, `BCE`, `CE`, `BC`, and `AD` to lowercase `\textsc{...}`.          |
 
 ### AsciiDoc (`BringhurstAdoc`)
 
 | Rule                      | Bringhurst Ref. | Description                                                                        |
 | ------------------------- | --------------- | ---------------------------------------------------------------------------------- |
+| `AdocOrdinalSuffixes`     | §4.3.2          | Sets superscripted ordinal suffixes (`4^th^`) on the baseline (`4th`).             |
 | `AdocEllipses`            | §5.2.2          | Replaces jammed (`...`) or spaced (`. . .`) periods with `…`.                      |
 | `AdocHeadingPeriods`      | §5.2.3          | Removes trailing periods from section headings (`= Title.`).                       |
 | `AdocMinusSign`           | §5.3            | Replaces hyphens before negative numbers (`-5`) with Unicode minus (`−5`, U+2212). |

@@ -1,0 +1,14 @@
+extends: substitution
+message: "Set ordinal suffixes ('%s') on the baseline rather than superscripted (Bringhurst §4.3.2)."
+level: suggestion
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\b(\d+)<sup>(st|nd|rd|th)</sup>': '$1$2'
+  '\b(\d+)\^(st|nd|rd|th)\^': '$1$2'
+  '\b(\d+)ˢᵗ': '${1}st'
+  '\b(\d+)ⁿᵈ': '${1}nd'
+  '\b(\d+)ʳᵈ': '${1}rd'
+  '\b(\d+)ᵗʰ': '${1}th'
